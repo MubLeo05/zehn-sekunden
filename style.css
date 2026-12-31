@@ -1,0 +1,73 @@
+/* Kontaktbogen auf dem Leuchttisch: schwarze Filmstreifen, gelbe Randschrift, roter Fettstift. */
+:root {
+  --table: #e9eceb; --ink: #17191a; --soft: #555c5c; --line: #bcc3c1;
+  --film: #17191a; --empty: #2d3132; --edge: #f2b632; --pencil: #c9301c;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--table); color: var(--ink);
+  font: 1.0625rem/1.5 Bahnschrift, "DIN Alternate", "Roboto Condensed", system-ui, sans-serif;
+  padding: max(1.25rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 3.5rem) 4rem;
+}
+header, main { max-width: 84rem; margin-inline: auto; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; align-items: baseline; }
+h1 { font-size: 1.25rem; margin: 0; }
+h2 { margin: 0; line-height: 1.1; text-wrap: balance; }
+p { margin: 0; }
+#stats, .small { color: var(--soft); font-variant-numeric: tabular-nums; }
+.small { font-size: .9375rem; }
+
+button, select {
+  font: inherit; color: inherit; min-height: 2.75rem; padding: .4rem 1.1rem;
+  background: transparent; border: 1.5px solid currentColor; border-radius: 4px; cursor: pointer;
+}
+button.primary { background: var(--pencil); border-color: var(--pencil); color: #fff; }
+button:disabled { opacity: .45; cursor: default; }
+button:not(:disabled):hover { text-decoration: underline; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--pencil); outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+
+.today { display: flex; flex-wrap: wrap; gap: 2rem 4rem; justify-content: space-between; align-items: center; padding: clamp(2rem, 6vw, 4.5rem) 0; }
+.today > div { flex: 1 1 20rem; }
+.today h2 { font-size: clamp(2.75rem, 9vw, 6rem); }
+.today p { max-width: 34rem; margin: 1rem 0 1.75rem; font-size: 1.1875rem; }
+
+.strip { background: var(--film); margin-bottom: .75rem; padding: .3rem .6rem; }
+.strip::before, .strip::after {
+  content: ""; display: block; height: .5rem;
+  background: repeating-linear-gradient(90deg, var(--table) 0 .5rem, transparent .5rem 1.25rem);
+}
+.strip h3 { margin: .3rem 0 .15rem; font-size: .875rem; font-weight: 400; color: var(--edge); }
+.frames { display: grid; grid-template-columns: repeat(31, 1fr); gap: 3px; margin-bottom: .45rem; }
+.frame {
+  min-height: 0; padding: 0; border: 0; border-radius: 2px; aspect-ratio: 3/4;
+  background: var(--empty) center/cover; color: #c5cbca; font-size: .8125rem; position: relative;
+}
+.frame span { position: absolute; left: 3px; bottom: 1px; }
+.frame.has span { color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+.frame:disabled { opacity: 1; color: #8b9391; }
+.frame.now { outline: 3px solid #ff5a43; outline-offset: 1px; z-index: 1; }
+.frame.big { width: min(14rem, 60vw); border: .6rem solid var(--film); }
+
+.backup { margin-top: 3.5rem; border-top: 1.5px solid var(--line); padding-top: 1.75rem; }
+.backup p { max-width: 42rem; margin: .6rem 0 1.1rem; }
+
+dialog { border: 0; padding: 1.25rem; background: var(--film); color: #f1f3f2; width: min(34rem, 100vw - 1.5rem); max-height: 100dvh; }
+dialog::backdrop { background: rgb(10 12 12 / .8); }
+dialog video { display: block; width: 100%; max-height: 62dvh; background: #000; margin: 0 0 1rem; }
+dialog h2 { margin-bottom: 1rem; font-size: 1.5rem; }
+#trim { display: flex; gap: .75rem; align-items: center; margin-bottom: 1rem; }
+#trim input { flex: 1; accent-color: var(--edge); }
+.progress { height: .5rem; background: var(--empty); margin-bottom: 1rem; }
+.progress i { display: block; height: 100%; background: var(--edge); transform: scaleX(0); transform-origin: left; }
+#cinema { width: 100vw; height: 100dvh; max-width: none; padding: 0; background: #000; }
+#cinema video { height: 100%; max-height: none; margin: 0; object-fit: contain; }
+#caption { position: absolute; left: 1.25rem; bottom: 1.5rem; font-size: 1.5rem; text-shadow: 0 0 6px #000; }
+#cinema button { position: absolute; right: 1rem; top: 1rem; background: rgb(0 0 0 / .6); }
+#message { position: fixed; inset: auto 1rem 1rem; margin: auto; width: fit-content; max-width: 34rem; background: var(--ink); color: #fff; padding: .7rem 1.1rem; border-radius: 4px; }
+#message:empty { display: none; }
+
+@media (max-width: 60rem) { .frames { grid-template-columns: repeat(16, 1fr); } }
+@media (max-width: 40rem) { .frames { grid-template-columns: repeat(7, 1fr); } .frame { font-size: .875rem; } .frame.big { width: 9rem; } }
